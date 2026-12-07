@@ -37,3 +37,7 @@ export interface OrderCreate extends Omit<Order, omitCreate> {
   billing: BillingCreate;
   orderItems: OrderItemCreate[];
 }
+
+type omitSales = "billing" | "revenue" | "delivery";
+
+export interface OrderForAnalysis extends Omit<Order, omitSales> {}
