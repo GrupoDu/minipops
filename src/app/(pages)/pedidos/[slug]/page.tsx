@@ -22,18 +22,32 @@ import { api } from "@/services/api";
 import { useLoading } from "@/hooks/useLoading";
 import BackButton from "@/components/backButton";
 import { TbCancel } from "react-icons/tb";
+import { BeatLoader } from "react-spinners";
+
+async function changeOrderStatus(
+  orderId: number,
+  status: string,
+): Promise<void> {
+  await api.patch(`/order/${orderId}`, {
+    status,
+  });
+}
+
+async function cancelOrder(orderId: number, cancellationReason: string) {
+  await api.patch(`/order/cancel/${orderId}`, {
+    cancellationReason,
+  });
+}
 
 export default function OrderDetailsPage() {
   const params = useParams<{ slug: string }>();
-  const { setIsLoading } = useLoading();
+  const { setIsLoading, isLoading } = useLoading();
   const [showModal, setShowModal] = useState(false);
   const [cancellationReason, setCancellationReason] = useState<string>("");
   const router = useRouter();
   const [status, setStatus] = useState("");
   const { data: order } = useFetch<Order>(`order/${params.slug}`);
   const [isCancelling, setIsCancelling] = useState(false);
-  const isOrderDone =
-    order?.status === "Concluido" || order?.status === "Cancelado";
 
   const changeStatus = async () => {
     setIsLoading(true);
@@ -48,14 +62,12 @@ export default function OrderDetailsPage() {
     }
 
     try {
-      const response = await api.patch(`/order/${params.slug}`, {
-        status,
-        cancellationReason,
-      });
-
-      const data = await response.data;
-
-      toast.success(data);
+      if (isCancelling) {
+        await cancelOrder(Number(params.slug), cancellationReason);
+      } else {
+        await changeOrderStatus(Number(params.slug), status);
+      }
+      toast.success("Status do pedido alterado com sucesso.");
       setShowModal(false);
       router.push(`/pedidos?${DEFAULT_PARAMS}`);
     } catch (e) {
@@ -66,6 +78,15 @@ export default function OrderDetailsPage() {
       setShowModal(false);
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className={styles.loader}>
+        <BeatLoader color="var(--select-green)" size={10} />
+        <h4>Carregando pedido...</h4>
+      </div>
+    );
+  }
 
   if (!order) return <OrderNotFound slug={params.slug ?? ""} />;
 
@@ -164,6 +185,12 @@ export default function OrderDetailsPage() {
             >
               <span>{statusFormatter(order.status)}</span>
             </div>
+            {order.cancellationReason && (
+              <span className={styles.cancellationReason}>
+                Motivo do cancelamento:{" "}
+                {order.cancellationReason ?? "Não informado"}
+              </span>
+            )}
             {order.isOverdue && (
               <div className={styles.isOverdue}>
                 <IoTimeOutline />
