@@ -27,16 +27,16 @@
 
   // Gradients
   --warning-gradient: linear-gradient(
-    145deg,
-    #b52424 0%,
-    #ca493e 45%,
-    #8e1f1f 100%
+          145deg,
+          #b52424 0%,
+          #ca493e 45%,
+          #8e1f1f 100%
   );
   --confirm-gradient: linear-gradient(
-    145deg,
-    #4a95b5 0%,
-    #216c8e 45%,
-    #202c77 100%
+          145deg,
+          #4a95b5 0%,
+          #216c8e 45%,
+          #202c77 100%
   );
 }
 
@@ -94,6 +94,7 @@ main {
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: auto;
+  height: 100%;
 }
 
 .pageContainer {
@@ -262,5 +263,14 @@ main {
 
   body {
     flex-direction: column-reverse;
+  }
+}
+
+@media screen and (min-width: 320px) and (max-width: 768px) {
+  .mainContent {
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
 }
