@@ -1,0 +1,29 @@
+.emptyContainer {
+  flex: 1;
+  display: flex;  
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  border: 1px dashed var(--border-default-color);
+  background-color: rgba(0,0,0,.1);
+  border-radius: .6rem;
+  gap: .6rem;
+  
+  span {
+    font-size: .8rem;
+    opacity: .6;
+  }
+}
+
+.cardsSection {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+@media screen and (min-width: 320px) and (max-width: 425px) {
+  .cardsSection {
+    flex-direction: column;
+  }  
+}
