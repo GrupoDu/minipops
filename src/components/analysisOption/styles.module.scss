@@ -1,0 +1,65 @@
+.analysisOptionContainer {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-default-color);
+  border-radius: .6rem;
+  flex: 1;
+  overflow: hidden;
+  transition: all .2s ease-in-out;
+
+  .moreInfosLink {
+    display: flex;
+    align-items: center;
+    padding: .8rem;
+    border-bottom: 1px solid var(--border-default-color);
+    font-size: .8rem;
+    text-decoration: none;
+    color: rgba($color: var(--dark-blue), $alpha: 0.3);
+    transition: all .2s ease-in-out;
+    
+    &:hover {
+      background-color: var(--select-green);  
+      color: #1a5319;
+    }
+  }
+
+  .content {
+    padding: .8rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    
+    .iconContainer {
+      padding: .8rem;
+      background-color: var(--done-bg);
+      color: var(--select-green);
+      display: flex;
+      height: fit-content;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--select-green);
+      border-radius: .4rem;
+    }
+
+    .valueContent {
+      display: flex;
+      flex-direction: column;
+
+      span {
+        font-size: .8rem;
+        opacity: .8;
+      }
+      
+      h3 {
+        font-size: 1.4rem;
+      }
+    }
+  }
+  &:hover {
+    border: 1px solid var(--select-green);
+    
+    .moreInfosLink {
+      border-bottom: 1px solid var(--select-green);
+    }
+  }
+}
