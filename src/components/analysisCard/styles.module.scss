@@ -1,0 +1,34 @@
+.analysisCard {
+  display: flex;
+  gap: .8rem;
+  border: 1px solid var(--border-default-color);
+  border-radius: .6rem;
+  transition: all .2s ease-in-out;
+  align-items: center;
+  padding: .6rem;
+  flex: 1;
+  background-color: white;
+  
+  &:hover {
+    border: 1px solid var(--select-green);
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .2);
+  }
+
+  .iconContainer {
+    background-color: var(--done-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .6rem;
+    border: 1px solid var(--select-green);
+    color: var(--select-green);
+    border-radius: .4rem;
+  }
+
+  .texts {
+    span {
+      font-size: .8rem;
+      opacity: .6;
+    }
+  }
+}
