@@ -57,7 +57,7 @@ function Sidebar() {
       option: "Analises",
       icon: FaChartColumn,
       href: "/analises",
-      disabled: true,
+      disabled: false,
     },
   ];
   const router = useRouter();
