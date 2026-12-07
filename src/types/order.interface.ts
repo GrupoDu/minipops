@@ -18,6 +18,7 @@ export interface Order {
   clientUuid: string;
   client: Client;
   totalPrice: number;
+  cancellationReason?: string | null;
 }
 
 type omitCreate =
@@ -29,7 +30,8 @@ type omitCreate =
   | "billing"
   | "revenue"
   | "delivery"
-  | "orderItems";
+  | "orderItems"
+  | "cancellationReason";
 
 export interface OrderCreate extends Omit<Order, omitCreate> {
   delivery: DeliveryCreate;
